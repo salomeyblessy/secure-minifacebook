@@ -23,6 +23,9 @@
   - **Email:** kusumanchih1@udayton.edu
 
 3.
+- **Name:** Asritha Sai Namineni 
+  - **Student ID:** 101850032 
+  - **Email:** naminenia1@udayton.edu
 
 ## Report Instructions
 
