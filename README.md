@@ -1,45 +1,90 @@
-**Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
+### CPS 475/575 - Secure Application Development
 
-When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
+# Team 6 - Final Report
 
-*We recommend that you open this README in another tab as you perform the tasks below. You can [watch our video](https://youtu.be/0ocf7u76WSo) for a full demo of all the steps in this tutorial. Open the video in a new tab to avoid leaving Bitbucket.*
+**Instructor:** Dr. Phu Phung
 
----
+**Project title:** To be decided by the team
 
-## Edit a file
+**Team repository:** https://bitbucket.org/secad-f26-team6/secad-teamproject/
 
-You’ll start by editing this README file to learn how to edit a file in Bitbucket.
+**Video demo:** To be added when the project is complete
 
-1. Click **Source** on the left side.
-2. Click the README.md link from the list of files.
-3. Click the **Edit** button.
-4. Delete the following text: *Delete this line to make a change to the README from Bitbucket.*
-5. After making your change, click **Commit** and then **Commit** again in the dialog. The commit page will open and you’ll see the change you just made.
-6. Go back to the **Source** page.
+## Team Members
 
----
+1.
+- **Name:** Salomey Blessy Singampalli
+  - **Student ID:** 101836706
+  - **Email:** singampallis1@udayton.edu
 
-## Create a file
+2.
 
-Next, you’ll add a new file to this repository.
 
-1. Click the **New file** button at the top of the **Source** page.
-2. Give the file a filename of **contributors.txt**.
-3. Enter your name in the empty file space.
-4. Click **Commit** and then **Commit** again in the dialog.
-5. Go back to the **Source** page.
+3.
 
-Before you move on, go ahead and explore the repository. You've already seen the **Source** page, but check out the **Commits**, **Branches**, and **Settings** pages.
+## Report Instructions
 
----
+Write the report in Markdown in this README.md file.
 
-## Clone a repository
+Original template:
+https://bitbucket.org/phu-udayton/secad/src/main/project/README.md
 
-Use these steps to clone from SourceTree, our client for using the repository command-line free. Cloning allows you to work on your files locally. If you don't yet have SourceTree, [download and install first](https://www.sourcetreeapp.com/). If you prefer to clone from the command line, see [Clone a repository](https://confluence.atlassian.com/x/4whODQ).
+Markdown syntax:
+https://www.markdownguide.org/basic-syntax/
 
-1. You’ll see the clone button under the **Source** heading. Click that button.
-2. Now click **Check out in SourceTree**. You may need to create a SourceTree account or log in.
-3. When you see the **Clone New** dialog in SourceTree, update the destination path and name if you’d like to and then click **Clone**.
-4. Open the directory you just created to see your repository’s files.
+Export the completed README.md to PDF for the final project submission.
 
-Now that you're more familiar with your Bitbucket repository, go ahead and add a new file locally. You can [push your change back to Bitbucket with SourceTree](https://confluence.atlassian.com/x/iqyBMg), or you can [add, commit,](https://confluence.atlassian.com/x/8QhODQ) and [push from the command line](https://confluence.atlassian.com/x/NQ0zDQ).
+The first page must include the course number and name, instructor,
+each team member's name, student ID and email, project title,
+team repository URL, and video demo URL.
+
+# 1. Introduction
+
+_Describe the project design, development, and achievements.
+Push all project code to the private repository and include its link here._
+
+**Repository:** https://bitbucket.org/secad-f26-team6/secad-teamproject/
+
+# 2. Design
+
+_Describe the following parts of the project:_
+
+- Database design.
+- User interface, including the web interface and CSS.
+- Application functionality, including how regular users and superusers
+  have different roles and permissions.
+
+# 3. Implementation & Security Analysis
+
+_Explain the implementation and answer the following questions:_
+
+- How did you apply secure programming principles?
+- How did you apply defense-in-depth and defense-in-breadth?
+- What database security principles did you use?
+- How is the code robust and defensive?
+- How does the application defend against XSS, SQL injection, CSRF,
+  and session hijacking?
+- How are the roles of superusers and regular users separated?
+
+_You may reuse relevant work and the report from Lab 6._
+
+# 4. Demo (Screenshots)
+
+_Add screenshots with short descriptions demonstrating these scenarios:_
+
+- A new user can register an account and log in.
+- A superuser can log in and view the list of regular users.
+- A regular logged-in user can delete their own posts but cannot
+  delete another user's posts.
+- A CSRF attack attempting to delete a post is detected and prevented.
+- A regular logged-in user cannot access the superuser link.
+
+# Appendix
+
+_Include database.sql and the complete source code of all PHP files
+as text, with each filename clearly identified._
+
+_Include files in project subfolders as well._
+
+The professor's code2md.sh script can help convert source code to Markdown:
+https://bitbucket.org/phu-udayton/secad/src/main/code2md/
