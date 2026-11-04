@@ -18,7 +18,9 @@
   - **Email:** singampallis1@udayton.edu
 
 2.
-
+- **Name:** Harshith Kusumanchi
+  - **Student ID:** 101849129
+  - **Email:** kusumanchih1@udayton.edu
 
 3.
 
