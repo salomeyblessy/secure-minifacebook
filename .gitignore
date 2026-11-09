@@ -48,3 +48,12 @@ Thumbs.db
 *.mov
 *.wmv
 
+
+# Local database credentials
+/db_config.php
+
+# Local database setup credentials
+/database.sql
+
+/db_config.php
+/database.sql
