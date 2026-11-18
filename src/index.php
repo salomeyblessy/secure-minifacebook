@@ -6,7 +6,12 @@
 	// Defensive: the request may be a GET, or the fields may be missing
 	$username = $_POST['username'] ?? null;
 	$password = $_POST['password'] ?? null;
-	$login_ok = securechecklogin($username, $password);
+	// Input validation layer: reject empty or malformed input before hitting the database (defense-in-depth)
+if (empty($username) || empty($password) || strlen($username) > 50 || strlen($password) > 100) {
+    $login_ok = false;
+} else {
+    $login_ok = securechecklogin($username, $password);
+}	
 ?>
 <!DOCTYPE html>
 <html lang="en">
