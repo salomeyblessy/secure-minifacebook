@@ -63,8 +63,44 @@ _Describe the following parts of the project:_
 ## Sprint 1 Plan
 
 ### Database
-- [ ] Review and extend the users table.
-- [ ] Design additional tables for posts and comments.
+
+- [x] Review and extend the users table.
+- [x] Design additional tables for posts and comments.
+
+#### Database Implementation - Asritha Sai Namineni
+
+For Sprint 1, the miniFacebook database was
+extended to support users, posts, and comments.
+
+**Users Table**
+- Added display_name (VARCHAR(100)).
+- Added email (VARCHAR(255)).
+- Added created_at (TIMESTAMP).
+
+**Posts Table**
+- Created posts with post_id as the primary key.
+- Each post belongs to a registered user.
+- Stores post content and creation timestamp.
+
+**Comments Table**
+- Created comments with comment_id as the primary key.
+- Each comment belongs to a post and a user.
+- Stores comment content and creation timestamp.
+
+**Database Testing**
+- Successfully created the secad_minifacebook database.
+- Applied both Sprint 1 SQL migrations.
+- Verified all three table structures in MySQL.
+- Verified foreign key relationships between users,
+  posts, and comments.
+
+**SQL Files**
+- sprint1/expand_users.sql
+- sprint1/create_posts_comments.sql
+
+**Status:** Database schema implemented and
+structurally verified on the Ubuntu VM.
+Application integration testing is pending.
 
 ### Required Use Cases
 - [ ] Verify login functionality.
