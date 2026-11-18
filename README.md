@@ -59,6 +59,28 @@ _Describe the following parts of the project:_
 - Application functionality, including how regular users and superusers
   have different roles and permissions.
 
+
+## Sprint 1 Plan
+
+### Database
+- [ ] Review and extend the users table.
+- [ ] Design additional tables for posts and comments.
+
+### Required Use Cases
+- [ ] Verify login functionality.
+- [ ] Implement secure password changes.
+- [ ] Implement user registration.
+
+### Verification
+- [ ] Test successful and unsuccessful login attempts.
+- [ ] Test password changes and login with the updated password.
+- [ ] Test registration and duplicate-account handling.
+
+### Submission
+- [ ] Update this README with implementation details and test results.
+- [ ] Prepare a PDF containing links to major commits.
+- [ ] Export the current README to PDF.
+
 # 3. Implementation & Security Analysis
 
 _Explain the implementation and answer the following questions:_
