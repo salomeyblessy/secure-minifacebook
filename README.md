@@ -105,7 +105,39 @@ Application integration testing is pending.
 ### Required Use Cases
 - [ ] Verify login functionality.
 - [ ] Implement secure password changes.
-- [ ] Implement user registration.
+- [X] Implement user registration.
+#### User Registration - Salomey Blessy Singampalli
+
+Implemented registrationform.php and addnewuser.php.
+
+The registration form collects a username, full name, email,
+password, and password confirmation. The processor validates
+the submitted values and uses a prepared INSERT statement.
+
+Registration uses MD5 to remain compatible with the current
+lecture login implementation. Passwords are not stored as
+plaintext. MD5 will need replacement for production use.
+
+A session token is checked before processing registration.
+Database errors are handled without exposing internal details.
+
+Verified on my Ubuntu VM:
+- A new account can register successfully.
+- The new account can log in.
+- Duplicate usernames are rejected.
+- The database contains one record for the registered username.
+- A POST without a CSRF token returns HTTP 403.
+
+Files:
+- src/registrationform.php
+- src/addnewuser.php
+
+Implementation commit:
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/b9044ff
+
+Pending:
+- Record the password-confirmation mismatch test.
+- Repeat registration tests over the configured HTTPS address.
 
 ### Verification
 - [ ] Test successful and unsuccessful login attempts.
