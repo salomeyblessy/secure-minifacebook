@@ -15,8 +15,9 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(50) PRIMARY KEY,
     password VARCHAR(255) NOT NULL,
     display_name VARCHAR(100) NULL,
-    email VARCHAR(255) NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        email VARCHAR(255) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    is_superuser TINYINT(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB;
 
 -- Support secure password hashes in existing databases

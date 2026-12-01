@@ -266,3 +266,39 @@ role-gated superuser page.
 - Unauthenticated users are redirected away from the
   password-change page.
 - Nothing currently broken or outstanding on this part.
+### Final Posts and Comments Testing - Asritha Sai Namineni
+
+The following functionality was tested on the Ubuntu VM.
+
+- PASS: Login with bcrypt authentication.
+- PASS: Authenticated session recognized by posts.php.
+- PASS: Create and view posts.
+- PASS: Edit an existing post as its owner.
+- PASS: Add and view comments.
+- PASS: Post author and timestamps displayed.
+- PASS: A second regular user cannot access another
+  user's edit/delete page.
+- PASS: A second user does not see edit/delete controls
+  for posts belonging to another user.
+- PASS: Post owner can delete their own post.
+- PASS: Deleted post removed from MySQL.
+- PASS: Associated comments removed after post deletion.
+- PASS: Invalid CSRF token rejected with HTTP 403.
+- PASS: Post remained unchanged after rejected CSRF request.
+
+Test accounts:
+- naminenia1 (regular user)
+- team6test2 (regular user)
+
+Security measures:
+- Prepared SQL statements.
+- Session-based authentication.
+- Ownership checks for editing and deleting posts.
+- CSRF token validation using hash_equals().
+- HTML output encoding.
+- Foreign-key relationships with cascading deletion.
+
+Pending verification:
+- Unauthorized POST requests attempting to edit or
+  delete another user's post.
+- End-to-end HTTPS deployment testing.
