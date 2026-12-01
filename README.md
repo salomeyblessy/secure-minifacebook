@@ -240,32 +240,41 @@ Implemented session-based login, password change, and a
 role-gated superuser page.
 
 ### Completed Development
-- `securechecklogin()` in `db.php` now also fetches the
-  `is_superuser` flag and, on success, regenerates the
-  session ID and sets `$_SESSION['logged']`,
-  `$_SESSION['username']`, and `$_SESSION['is_superuser']`.
-- Added `changepassword()` in `db.php`, using the same
-  `md5()` hashing as login for consistency.
-- Added `session_auth.php` as a shared guard requiring an
-  active login session.
+- `securechecklogin()` in `db.php` now also fetches the `is_superuser`
+  flag and, on success, regenerates the session ID and sets
+  `$_SESSION['logged']`, `$_SESSION['username']`,
+  `$_SESSION['is_superuser']`, and `$_SESSION['user_agent']`.
+- Added `changepassword()` in `db.php`, using PHP's `password_hash()`
+  / `password_verify()` (bcrypt) instead of `md5()` for password
+  storage and verification.
+- Added `session_auth.php` as a shared guard requiring an active
+  login session, with a check that destroys the session if the
+  request's User-Agent no longer matches the one recorded at login
+  (session hijacking prevention).
+- Added secure cookie flags (`Secure`, `HttpOnly`, `SameSite=Strict`)
+  via `session_set_cookie_params()` before every `session_start()`
+  call (`index.php`, `changepasswordform.php`, `changepassword.php`,
+  `superuser.php`).
 - Added `changepasswordform.php` / `changepassword.php`:
-  CSRF-protected password change that only ever updates
-  the logged-in user's own password.
-- Added `superuser.php`: lists all registered users and
-  their roles; blocked for non-superusers.
-- Database: added `is_superuser TINYINT(1)` column to
-  `users`, with a test superuser account (`admin6`)
-  inserted directly per the spec.
+  CSRF-protected password change that only ever updates the
+  logged-in user's own password.
+- Added `superuser.php`: lists all registered users and their roles;
+  blocked for non-superusers.
+- Database: added `is_superuser TINYINT(1)` column to `users`, with
+  a test superuser account (`admin6`) inserted directly per the
+  spec; widened `password` to `VARCHAR(255)` to fit bcrypt hashes.
 
 ### Testing
 - Regular user blocked from the superuser page.
-- Superuser (`admin6`) sees the full user list with
-  correct roles.
-- Password change updates the hash correctly (old
-  password fails, new one works on next login).
-- Unauthenticated users are redirected away from the
-  password-change page.
+- Superuser (`admin6`) sees the full user list with correct roles.
+- Password change updates the hash correctly (old password fails,
+  new one works on next login), now using bcrypt.
+- Unauthenticated users are redirected away from the password-change
+  page.
+- Session is invalidated and the user is forced to log in again if
+  the request's User-Agent changes mid-session.
 - Nothing currently broken or outstanding on this part.
+
 ### Final Posts and Comments Testing - Asritha Sai Namineni
 
 The following functionality was tested on the Ubuntu VM.
