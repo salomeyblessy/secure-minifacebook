@@ -93,3 +93,10 @@ _Include files in project subfolders as well._
 
 The professor's code2md.sh script can help convert source code to Markdown:
 https://bitbucket.org/phu-udayton/secad/src/main/code2md/
+
+## Sprint 1 Summary
+- User registration: prepared statements + CSRF token protection
+- Posts: create, edit, delete with ownership checks
+- Comments: secure comment feature added
+- Database: shared schema finalized (users, posts, comments)
+- Team repo: https://bitbucket.org/secad-f26-team6/secad-teamproject/
