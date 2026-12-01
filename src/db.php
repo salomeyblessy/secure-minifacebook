@@ -64,6 +64,7 @@
         $_SESSION['logged']       = TRUE;
         $_SESSION['username']     = $db_username;
         $_SESSION['is_superuser'] = (bool) $db_is_superuser;
+        $_SESSION['user_agent']   = $_SERVER['HTTP_USER_AGENT'] ?? '';
 
         return TRUE;
     }

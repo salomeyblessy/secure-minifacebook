@@ -1,5 +1,10 @@
 <?php
 	// All PHP logic runs BEFORE any HTML output, so session_start() can send its cookie
+	session_set_cookie_params([
+    'secure'   => true,
+    'httponly' => true,
+    'samesite' => 'Strict',
+]);
 	session_start();
 	require_once 'db.php';   // database connection and securechecklogin()
 
