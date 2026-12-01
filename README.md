@@ -183,3 +183,37 @@ _Include files in project subfolders as well._
 
 The professor's code2md.sh script can help convert source code to Markdown:
 https://bitbucket.org/phu-udayton/secad/src/main/code2md/
+## Final Project - Posts and Comments
+
+### Contributor: Asritha Sai Namineni
+
+Implemented the miniFacebook database schema and PHP
+features for posts and comments.
+
+### Completed Development
+- Created the final shared database schema.
+- Added users, posts, and comments tables.
+- Verified database columns and foreign keys.
+- Implemented creating and displaying posts.
+- Implemented editing and deleting posts with
+  database ownership checks.
+- Implemented adding and viewing comments.
+- Connected the posts, comments, and management pages.
+- Committed and pushed all source code to Bitbucket.
+
+### Testing
+- Database schema: Tested successfully in MySQL.
+- Foreign key relationships: Verified.
+- PHP syntax checks: Passed.
+- PHP files: Deployed on Ubuntu VM.
+- Browser functionality: Pending authentication integration.
+- Two-user post ownership testing: Pending.
+
+### Integration Notes
+The posts and comments pages require authenticated
+session variables:
+- $_SESSION['logged']
+- $_SESSION['username']
+
+Login integration and password hashing are being
+handled by Harshith.
