@@ -43,6 +43,13 @@ The first page must include the course number and name, instructor,
 each team member's name, student ID and email, project title,
 team repository URL, and video demo URL.
 
+Commits:
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/def89ae
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/9352e9b
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/3e62ad4
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/b9044ff
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/502b5e3
+
 # 1. Introduction
 
 _Describe the project design, development, and achievements.
