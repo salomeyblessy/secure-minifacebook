@@ -32,9 +32,11 @@
 
         // Robust: handle failures and fail closed
         try {
-            $prepared_sql = "SELECT username, password, is_superuser FROM users WHERE username=? AND password=md5(?)";
+            // Note: password is no longer part of the WHERE clause -- password_hash() salts
+            // each row differently, so the comparison must happen in PHP via password_verify().
+            $prepared_sql = "SELECT username, password, is_superuser FROM users WHERE username=?";
             $stmt = $mysqli->prepare($prepared_sql);
-            $stmt->bind_param("ss", $username, $password);
+            $stmt->bind_param("s", $username);
             $stmt->execute();
             $stmt->store_result();
             if ($stmt->num_rows != 1) {
@@ -42,7 +44,7 @@
                 error_log("Login failed: wrong credentials for '$username'");  // safe: already validated
                 return FALSE;
             }
-            $stmt->bind_result($db_username, $db_password, $db_is_superuser); // get the username, password, and role from the database
+            $stmt->bind_result($db_username, $db_password_hash, $db_is_superuser);
             $stmt->fetch();
             $stmt->close();
         } catch (mysqli_sql_exception $e) {
@@ -50,10 +52,10 @@
             return FALSE;
         }
 
-        // Defense in depth: verify the returned row exactly matches the input
-        if ($db_username !== $username ||
-            !hash_equals($db_password, md5($password))) {
-            error_log("SECURITY ALERT: query result mismatch for '$username'");
+        // Defense in depth: verify the returned row matches, then verify the password.
+        // password_verify() is timing-safe internally, so no extra hash_equals() is needed.
+        if ($db_username !== $username || !password_verify($password, $db_password_hash)) {
+            error_log("SECURITY ALERT: login failed for '$username'");
             return FALSE;
         }
 
@@ -74,11 +76,13 @@
             return FALSE;
         }
 
+        // Use PHP's password_hash() (bcrypt by default) instead of md5()
+        $hashed = password_hash($newpassword, PASSWORD_DEFAULT);
+
         try {
-            // Same md5() hashing as securechecklogin(), kept consistent on purpose
-            $prepared_sql = "UPDATE users SET password = MD5(?) WHERE username = ?";
+            $prepared_sql = "UPDATE users SET password = ? WHERE username = ?";
             $stmt = $mysqli->prepare($prepared_sql);
-            $stmt->bind_param("ss", $newpassword, $username);
+            $stmt->bind_param("ss", $hashed, $username);
             $stmt->execute();
             $stmt->close();
         } catch (mysqli_sql_exception $e) {
