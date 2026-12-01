@@ -199,6 +199,20 @@ https://bitbucket.org/phu-udayton/secad/src/main/code2md/
 
 ## Final Project - Posts and Comments
 
+#### Posts and Comments Functionality Tests
+
+- PASS: Login with bcrypt authentication.
+- PASS: Login session recognized by posts.php.
+- PASS: Create and view posts.
+- PASS: Edit own posts successfully.
+- PASS: Delete own posts successfully.
+- PASS: Add and view comments.
+- PASS: Display post author and timestamps.
+- PASS: Display comment author and timestamps.
+- PASS: Edit/Delete controls hidden for other users.
+- PASS: Post deletion verified in MySQL.
+- PASS: Associated comments removed after deletion.
+
 ### Contributor: Asritha Sai Namineni
 
 Implemented the miniFacebook database schema and PHP
