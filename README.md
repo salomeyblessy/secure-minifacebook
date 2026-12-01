@@ -190,15 +190,13 @@ _Include files in project subfolders as well._
 
 The professor's code2md.sh script can help convert source code to Markdown:
 https://bitbucket.org/phu-udayton/secad/src/main/code2md/
-<<<<<<< HEAD
-
 ## Sprint 1 Summary
 - User registration: prepared statements + CSRF token protection
 - Posts: create, edit, delete with ownership checks
 - Comments: secure comment feature added
 - Database: shared schema finalized (users, posts, comments)
 - Team repo: https://bitbucket.org/secad-f26-team6/secad-teamproject/
-=======
+
 ## Final Project - Posts and Comments
 
 ### Contributor: Asritha Sai Namineni
@@ -233,4 +231,38 @@ session variables:
 
 Login integration and password hashing are being
 handled by Harshith.
->>>>>>> 53f9eb950a7fc7d787b4b32afdc5fe86ff6340fe
+
+## Final Project - Login, Password Change & Superuser Page
+
+### Contributor: Harshith Kusumanchi
+
+Implemented session-based login, password change, and a
+role-gated superuser page.
+
+### Completed Development
+- `securechecklogin()` in `db.php` now also fetches the
+  `is_superuser` flag and, on success, regenerates the
+  session ID and sets `$_SESSION['logged']`,
+  `$_SESSION['username']`, and `$_SESSION['is_superuser']`.
+- Added `changepassword()` in `db.php`, using the same
+  `md5()` hashing as login for consistency.
+- Added `session_auth.php` as a shared guard requiring an
+  active login session.
+- Added `changepasswordform.php` / `changepassword.php`:
+  CSRF-protected password change that only ever updates
+  the logged-in user's own password.
+- Added `superuser.php`: lists all registered users and
+  their roles; blocked for non-superusers.
+- Database: added `is_superuser TINYINT(1)` column to
+  `users`, with a test superuser account (`admin6`)
+  inserted directly per the spec.
+
+### Testing
+- Regular user blocked from the superuser page.
+- Superuser (`admin6`) sees the full user list with
+  correct roles.
+- Password change updates the hash correctly (old
+  password fails, new one works on next login).
+- Unauthenticated users are redirected away from the
+  password-change page.
+- Nothing currently broken or outstanding on this part.
