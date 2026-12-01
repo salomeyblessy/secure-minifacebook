@@ -43,6 +43,13 @@ The first page must include the course number and name, instructor,
 each team member's name, student ID and email, project title,
 team repository URL, and video demo URL.
 
+Commits:
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/def89ae
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/9352e9b
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/3e62ad4
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/b9044ff
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/502b5e3
+
 # 1. Introduction
 
 _Describe the project design, development, and achievements.
@@ -58,6 +65,96 @@ _Describe the following parts of the project:_
 - User interface, including the web interface and CSS.
 - Application functionality, including how regular users and superusers
   have different roles and permissions.
+
+
+## Sprint 1 Plan
+
+### Database
+
+- [x] Review and extend the users table.
+- [x] Design additional tables for posts and comments.
+
+#### Database Implementation - Asritha Sai Namineni
+
+For Sprint 1, the miniFacebook database was
+extended to support users, posts, and comments.
+
+**Users Table**
+- Added display_name (VARCHAR(100)).
+- Added email (VARCHAR(255)).
+- Added created_at (TIMESTAMP).
+
+**Posts Table**
+- Created posts with post_id as the primary key.
+- Each post belongs to a registered user.
+- Stores post content and creation timestamp.
+
+**Comments Table**
+- Created comments with comment_id as the primary key.
+- Each comment belongs to a post and a user.
+- Stores comment content and creation timestamp.
+
+**Database Testing**
+- Successfully created the secad_minifacebook database.
+- Applied both Sprint 1 SQL migrations.
+- Verified all three table structures in MySQL.
+- Verified foreign key relationships between users,
+  posts, and comments.
+
+**SQL Files**
+- sprint1/expand_users.sql
+- sprint1/create_posts_comments.sql
+
+**Status:** Database schema implemented and
+structurally verified on the Ubuntu VM.
+Application integration testing is pending.
+
+### Required Use Cases
+- [ ] Verify login functionality.
+- [ ] Implement secure password changes.
+- [X] Implement user registration.
+#### User Registration - Salomey Blessy Singampalli
+
+Implemented registrationform.php and addnewuser.php.
+
+The registration form collects a username, full name, email,
+password, and password confirmation. The processor validates
+the submitted values and uses a prepared INSERT statement.
+
+Registration uses MD5 to remain compatible with the current
+lecture login implementation. Passwords are not stored as
+plaintext. MD5 will need replacement for production use.
+
+A session token is checked before processing registration.
+Database errors are handled without exposing internal details.
+
+Verified on my Ubuntu VM:
+- A new account can register successfully.
+- The new account can log in.
+- Duplicate usernames are rejected.
+- The database contains one record for the registered username.
+- A POST without a CSRF token returns HTTP 403.
+
+Files:
+- src/registrationform.php
+- src/addnewuser.php
+
+Implementation commit:
+https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/b9044ff
+
+Pending:
+- Record the password-confirmation mismatch test.
+- Repeat registration tests over the configured HTTPS address.
+
+### Verification
+- [ ] Test successful and unsuccessful login attempts.
+- [ ] Test password changes and login with the updated password.
+- [ ] Test registration and duplicate-account handling.
+
+### Submission
+- [ ] Update this README with implementation details and test results.
+- [ ] Prepare a PDF containing links to major commits.
+- [ ] Export the current README to PDF.
 
 # 3. Implementation & Security Analysis
 
@@ -93,6 +190,7 @@ _Include files in project subfolders as well._
 
 The professor's code2md.sh script can help convert source code to Markdown:
 https://bitbucket.org/phu-udayton/secad/src/main/code2md/
+<<<<<<< HEAD
 
 ## Sprint 1 Summary
 - User registration: prepared statements + CSRF token protection
@@ -100,3 +198,39 @@ https://bitbucket.org/phu-udayton/secad/src/main/code2md/
 - Comments: secure comment feature added
 - Database: shared schema finalized (users, posts, comments)
 - Team repo: https://bitbucket.org/secad-f26-team6/secad-teamproject/
+=======
+## Final Project - Posts and Comments
+
+### Contributor: Asritha Sai Namineni
+
+Implemented the miniFacebook database schema and PHP
+features for posts and comments.
+
+### Completed Development
+- Created the final shared database schema.
+- Added users, posts, and comments tables.
+- Verified database columns and foreign keys.
+- Implemented creating and displaying posts.
+- Implemented editing and deleting posts with
+  database ownership checks.
+- Implemented adding and viewing comments.
+- Connected the posts, comments, and management pages.
+- Committed and pushed all source code to Bitbucket.
+
+### Testing
+- Database schema: Tested successfully in MySQL.
+- Foreign key relationships: Verified.
+- PHP syntax checks: Passed.
+- PHP files: Deployed on Ubuntu VM.
+- Browser functionality: Pending authentication integration.
+- Two-user post ownership testing: Pending.
+
+### Integration Notes
+The posts and comments pages require authenticated
+session variables:
+- $_SESSION['logged']
+- $_SESSION['username']
+
+Login integration and password hashing are being
+handled by Harshith.
+>>>>>>> 53f9eb950a7fc7d787b4b32afdc5fe86ff6340fe
