@@ -193,6 +193,19 @@ try {
                 echo post_escape($post['created_at']);
                 ?>
             </small>
+       <p>
+    <a href="comments.php?post_id=<?php echo (int)$post['id']; ?>">
+        View / Add Comments
+    </a>
+</p>
+
+<?php if ($post['author'] === $username): ?>
+    <p>
+        <a href="manage_post.php?id=<?php echo (int)$post['id']; ?>">
+            Edit / Delete My Post
+        </a>
+    </p>
+<?php endif; ?>
         </article>
 
         <hr>
