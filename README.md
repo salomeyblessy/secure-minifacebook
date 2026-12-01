@@ -276,38 +276,22 @@ role-gated superuser page.
 - Nothing currently broken or outstanding on this part.
 
 ### Final Posts and Comments Testing - Asritha Sai Namineni
+### Final Ownership Security Tests - December 1, 2026
 
-The following functionality was tested on the Ubuntu VM.
-
-- PASS: Login with bcrypt authentication.
-- PASS: Authenticated session recognized by posts.php.
-- PASS: Create and view posts.
-- PASS: Edit an existing post as its owner.
-- PASS: Add and view comments.
-- PASS: Post author and timestamps displayed.
-- PASS: A second regular user cannot access another
-  user's edit/delete page.
-- PASS: A second user does not see edit/delete controls
-  for posts belonging to another user.
-- PASS: Post owner can delete their own post.
-- PASS: Deleted post removed from MySQL.
-- PASS: Associated comments removed after post deletion.
-- PASS: Invalid CSRF token rejected with HTTP 403.
-- PASS: Post remained unchanged after rejected CSRF request.
+- PASS: A second regular user cannot edit another user's post.
+- PASS: Unauthorized deletion POST with a valid CSRF token
+  returned HTTP 404 (Post not found).
+- PASS: Unauthorized editing POST with a valid CSRF token
+  returned HTTP 404 (Post not found).
+- PASS: MySQL confirmed that the targeted post was not
+  deleted or modified.
+- PASS: Invalid CSRF token returned HTTP 403.
+- PASS: The protected post remained unchanged after
+  the rejected security requests.
 
 Test accounts:
-- naminenia1 (regular user)
-- team6test2 (regular user)
+- naminenia1: Owner of post ID 2
+- team6test2: Second regular user
 
-Security measures:
-- Prepared SQL statements.
-- Session-based authentication.
-- Ownership checks for editing and deleting posts.
-- CSRF token validation using hash_equals().
-- HTML output encoding.
-- Foreign-key relationships with cascading deletion.
-
-Pending verification:
-- Unauthorized POST requests attempting to edit or
-  delete another user's post.
+Remaining team-level verification:
 - End-to-end HTTPS deployment testing.
