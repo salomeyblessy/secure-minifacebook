@@ -139,15 +139,18 @@ Pending:
 #### Login, Logout and Change Password – Harshith Kusumanchi
 
 **Login (`index.php`, `securechecklogin()` in `db.php`)**
+
 - Prepared statement by username; password checked with `password_verify()` (bcrypt), matching registration.
 - Logged-in users stay logged in when they return to the home page; `session_auth.php` re-checks the session and the browser User-Agent (session hijacking detection).
 - Users who are not logged in are redirected to the login form; failed logins show "Invalid username/password".
 - Home page links: Posts | Change password | Logout.
 
 **Logout (`logout.php`)**
+
 - Clears the session data, expires the session cookie and destroys the session.
 
 **Change password (`changepasswordform.php`, `changepassword.php`, `changepassword()` and `verifycurrentpassword()` in `db.php`)**
+
 - Only logged-in users (`session_auth.php`); the username comes from the session, so users can change only their own password.
 - CSRF protection: a random 256-bit token is created on every form load, compared with `hash_equals()`, and deleted after use (one-time). The processor accepts POST only. Session cookies are `Secure`, `HttpOnly` and `SameSite=Strict`.
 - Re-authentication: the current password is required and checked with `password_verify()`.
@@ -155,11 +158,13 @@ Pending:
 - The new password is stored with `password_hash()` (bcrypt) through a prepared `UPDATE`. Database errors are logged, never shown to the user. Output is encoded with `htmlentities()`.
 
 **Integration and deployment**
+
 - Integrated with Salomey's bcrypt registration and Asritha's database schema; applied `sprint1/expand_users.sql` and `sprint1/create_posts_comments.sql` on the server before testing.
 
 Commit: [e6ad9ac](https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/e6ad9acca83b3b8ea08f8cab58faebf47f648b30)
 
 **Verification (browser tests on https://secad-team6.minifacebook.io)**
+
 - [x] Register a new account and log in with it
 - [x] Wrong password rejected
 - [x] Logged-in user stays logged in when reopening the home page
