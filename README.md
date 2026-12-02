@@ -100,7 +100,7 @@ extended to support users, posts, and comments.
 
 **Status:** Database schema implemented and
 structurally verified on the Ubuntu VM.
-Application integration testing is pending.
+Registration, login, posts, and comments were tested locally.
 
 ### Required Use Cases
 - [X] Verify login functionality.
@@ -155,7 +155,7 @@ Pending:
 - Only logged-in users (`session_auth.php`); the username comes from the session, so users can change only their own password.
 - CSRF protection: a random 256-bit token is created on every form load, compared with `hash_equals()`, and deleted after use (one-time). The processor accepts POST only. Session cookies are `Secure`, `HttpOnly` and `SameSite=Strict`.
 - Re-authentication: the current password is required and checked with `password_verify()`.
-- Validation: all fields required, confirmation must match, 8–100 characters (same rule as registration), and must differ from the current password.
+- Validation: all fields required, confirmation must match, 8–100 bytes in the current password-change implementation; registration accepts 8–72 bytes.
 - The new password is stored with `password_hash()` (bcrypt) through a prepared `UPDATE`. Database errors are logged, never shown to the user. Output is encoded with `htmlentities()`.
 
 **Integration and deployment**
@@ -203,7 +203,8 @@ The application applies defense in depth through validation and security checks 
 - A new user can register an account and log in.
 ![Successful login](screenshots/login.png)
 
-- A superuser can log in and view the list of regular users.
+- The superuser can log in and view the list of registered users and their roles.
+![Superuser viewing registered users](screenshots/superuser.png)
 
 - A regular logged-in user can delete their own posts but cannot
   delete another user's posts.
@@ -211,42 +212,42 @@ The application applies defense in depth through validation and security checks 
 - A regular logged-in user cannot access the superuser link.
 
 
-<!-- ASRITHA_SCREENSHOTS -->
-### Posts, Ownership, and CSRF Testing — Asritha Sai Namineni
+<!--SCREENSHOTS -->
+### Posts, Ownership, and CSRF Testing 
 
 The following screenshots document tests performed on the Team 6 miniFacebook application.
 
 **Post creation:** Logged-in user successfully creates a new post.
 
-![Post creation](screenshots/asritha_post_created.png)
+![Post creation](screenshots/post_created.png)
 
 **Post editing:** The author successfully edits their own post.
 
-![Post editing](screenshots/asritha_post_edited.png)
+![Post editing](screenshots/post_edited.png)
 
 **Comments:** A logged-in user successfully adds a comment.
 
-![Comments](screenshots/asritha_comment_added.png)
+![Comments](screenshots/comment_added.png)
 
 **Ownership controls:** The second user can manage their own post, while another user's post has no Edit/Delete link.
 
-![Ownership controls](screenshots/asritha_ownership_controls.png)
+![Ownership controls](screenshots/ownership_controls.png)
 
 **Unauthorized deletion:** An attempt to delete another user's post returned HTTP 404.
 
-![Unauthorized delete](screenshots/asritha_ownership_delete_404.png)
+![Unauthorized delete](screenshots/ownership_delete_404.png)
 
 **Unauthorized editing:** An attempt to edit another user's post returned HTTP 404.
 
-![Unauthorized edit](screenshots/asritha_ownership_edit_404.png)
+![Unauthorized edit](screenshots/ownership_edit_404.png)
 
 **CSRF protection:** A request with an invalid security token returned HTTP 403 Forbidden.
 
-![CSRF rejection](screenshots/asritha_csrf_invalid_token_403.png)
+![CSRF rejection](screenshots/csrf_invalid_token_403.png)
 
 **Database verification:** MySQL confirmed that the protected post remained unchanged after rejected requests.
 
-![Database verification](screenshots/asritha_database_post_unchanged.png)
+![Database verification](screenshots/database_post_unchanged.png)
 
 # Appendix
 
@@ -280,7 +281,7 @@ https://bitbucket.org/phu-udayton/secad/src/main/code2md/
 - PASS: Post deletion verified in MySQL.
 - PASS: Associated comments removed after deletion.
 
-### Contributor: Asritha Sai Namineni
+### Contributors : Salomey Blessy Singampalli, Asritha Namineni, Harshith Kusumanchi
 
 Implemented the miniFacebook database schema and PHP
 features for posts and comments.
@@ -301,8 +302,8 @@ features for posts and comments.
 - Foreign key relationships: Verified.
 - PHP syntax checks: Passed.
 - PHP files: Deployed on Ubuntu VM.
-- Browser functionality: Pending authentication integration.
-- Two-user post ownership testing: Pending.
+- Browser functionality: passed
+- Two-user post ownership testing: passed
 
 ### Integration Notes
 The posts and comments pages require authenticated
