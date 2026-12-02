@@ -206,11 +206,8 @@ The application applies defense in depth through validation and security checks 
 - The superuser can log in and view the list of registered users and their roles.
 ![Superuser viewing registered users](screenshots/superuser.png)
 
-- A regular logged-in user can delete their own posts but cannot
-  delete another user's posts.
-- A CSRF attack attempting to delete a post is detected and prevented.
-- A regular logged-in user cannot access the superuser link.
-
+**Regular-user access denied:** A regular user cannot access the superuser page.
+![Regular user denied superuser access](screenshots/superuser_denied.png)
 
 <!--SCREENSHOTS -->
 ### Posts, Ownership, and CSRF Testing 
@@ -374,10 +371,9 @@ role-gated superuser page.
 Test accounts:
 - naminenia1: Owner of post ID 2
 - team6test2: Second regular user
+- blessytest1202: Test user
 
-Remaining team-level verification:
-- End-to-end HTTPS deployment testing.
-
+**HTTPS testing:** Asritha tested login, posts, the registration form, the password-change form, and logout over HTTPS. After logout, accessing posts redirected to the login page.
 
 # Appendix: Source Code
 
@@ -387,7 +383,7 @@ Remaining team-level verification:
 
 -- Team 6 - Secure miniFacebook
 -- Final Shared Database Schema
--- Contributor: Asritha Sai Namineni
+-- Contributors: Singampalli Salomey Blessy, Asritha Sai Namineni, Harshith Kusumanchi
 -- No database passwords or application credentials
 
 CREATE DATABASE IF NOT EXISTS secad_minifacebook
