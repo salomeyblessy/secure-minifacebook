@@ -93,3 +93,30 @@
 
         return TRUE;
     }
+
+    // Re-authentication before a password change (Sprint 1, Harshith Kusumanchi).
+    // Unlike securechecklogin(), this does NOT touch the session.
+    function verifycurrentpassword($username, $password) {
+        global $mysqli;
+        if (!is_string($username) || !is_string($password) || $password === '' || strlen($password) > 100) {
+            return FALSE;
+        }
+        try {
+            $prepared_sql = "SELECT password FROM users WHERE username = ?";
+            $stmt = $mysqli->prepare($prepared_sql);
+            $stmt->bind_param("s", $username);
+            $stmt->execute();
+            $stmt->store_result();
+            if ($stmt->num_rows != 1) {
+                $stmt->close();
+                return FALSE;
+            }
+            $stmt->bind_result($db_password_hash);
+            $stmt->fetch();
+            $stmt->close();
+        } catch (mysqli_sql_exception $e) {
+            error_log("verifycurrentpassword failed: " . $e->getMessage());
+            return FALSE;
+        }
+        return password_verify($password, $db_password_hash);
+    }
