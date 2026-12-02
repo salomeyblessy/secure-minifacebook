@@ -102,8 +102,8 @@ structurally verified on the Ubuntu VM.
 Application integration testing is pending.
 
 ### Required Use Cases
-- [ ] Verify login functionality.
-- [ ] Implement secure password changes.
+- [X] Verify login functionality.
+- [X] Implement secure password changes.
 - [X] Implement user registration.
 #### User Registration - Salomey Blessy Singampalli
 
@@ -136,15 +136,49 @@ Pending:
 - Record the password-confirmation mismatch test.
 - Repeat registration tests over the configured HTTPS address.
 
+#### Login, Logout and Change Password – Harshith Kusumanchi
+
+**Login (`index.php`, `securechecklogin()` in `db.php`)**
+- Prepared statement by username; password checked with `password_verify()` (bcrypt), matching registration.
+- Logged-in users stay logged in when they return to the home page; `session_auth.php` re-checks the session and the browser User-Agent (session hijacking detection).
+- Users who are not logged in are redirected to the login form; failed logins show "Invalid username/password".
+- Home page links: Posts | Change password | Logout.
+
+**Logout (`logout.php`)**
+- Clears the session data, expires the session cookie and destroys the session.
+
+**Change password (`changepasswordform.php`, `changepassword.php`, `changepassword()` and `verifycurrentpassword()` in `db.php`)**
+- Only logged-in users (`session_auth.php`); the username comes from the session, so users can change only their own password.
+- CSRF protection: a random 256-bit token is created on every form load, compared with `hash_equals()`, and deleted after use (one-time). The processor accepts POST only. Session cookies are `Secure`, `HttpOnly` and `SameSite=Strict`.
+- Re-authentication: the current password is required and checked with `password_verify()`.
+- Validation: all fields required, confirmation must match, 8–100 characters (same rule as registration), and must differ from the current password.
+- The new password is stored with `password_hash()` (bcrypt) through a prepared `UPDATE`. Database errors are logged, never shown to the user. Output is encoded with `htmlentities()`.
+
+**Integration and deployment**
+- Integrated with Salomey's bcrypt registration and Asritha's database schema; applied `sprint1/expand_users.sql` and `sprint1/create_posts_comments.sql` on the server before testing.
+
+Commit: [e6ad9ac](https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/e6ad9acca83b3b8ea08f8cab58faebf47f648b30)
+
+**Verification (browser tests on https://secad-team6.minifacebook.io)**
+- [x] Register a new account and log in with it
+- [x] Wrong password rejected
+- [x] Logged-in user stays logged in when reopening the home page
+- [x] Logout ends the session
+- [x] Change password succeeds; old password rejected and new password works afterwards
+- [x] Wrong current password rejected
+- [x] New password / confirmation mismatch rejected
+- [x] CSRF attempt by URL (`changepassword.php?newpassword=...`) blocked with "Invalid request"
+- [x] Unauthenticated change-password request redirected to login ("Please log in first")
+- [x] Expired form token rejected on registration ("Invalid form token")
 ### Verification
-- [ ] Test successful and unsuccessful login attempts.
-- [ ] Test password changes and login with the updated password.
-- [ ] Test registration and duplicate-account handling.
+- [X] Test successful and unsuccessful login attempts.
+- [X] Test password changes and login with the updated password.
+- [X] Test registration and duplicate-account handling.
 
 ### Submission
-- [ ] Update this README with implementation details and test results.
-- [ ] Prepare a PDF containing links to major commits.
-- [ ] Export the current README to PDF.
+- [X] Update this README with implementation details and test results.
+- [X] Prepare a PDF containing links to major commits.
+- [X] Export the current README to PDF.
 
 # 3. Implementation & Security Analysis
 
