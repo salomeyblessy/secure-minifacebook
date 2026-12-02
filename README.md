@@ -8,7 +8,7 @@
 
 **Team repository:** https://bitbucket.org/secad-f26-team6/secad-teamproject/
 
-**Video demo:** To be added when the project is complete
+**Video demo:** https://drive.google.com/file/d/1_97O3eaxGpqzPN8jq3nYqsv0nddbR04S/view?usp=sharing
 
 ## Team Members
 
@@ -209,6 +209,20 @@ The application applies defense in depth through validation and security checks 
 **Regular-user access denied:** A regular user cannot access the superuser page.
 ![Regular user denied superuser access](screenshots/superuser_denied.png)
 
+### Registration
+
+A new account was created successfully.
+
+![Successful registration](screenshots/registration.png)
+
+### Deleting an Owned Post
+
+The user deleted their own test post. The other post remains visible.
+
+![Posts before deletion](screenshots/before_delete.png)
+
+![Posts after deletion](screenshots/after_delete.png)
+
 <!--SCREENSHOTS -->
 ### Posts, Ownership, and CSRF Testing 
 
@@ -308,12 +322,9 @@ session variables:
 - $_SESSION['logged']
 - $_SESSION['username']
 
-Login integration and password hashing are being
-handled by Harshith.
-
 ## Final Project - Login, Password Change & Superuser Page
 
-### Contributor: Harshith Kusumanchi
+### Contributor: Harshith Kusumanchi, Salomey Blessy Singampalli
 
 Implemented session-based login, password change, and a
 role-gated superuser page.
