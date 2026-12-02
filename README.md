@@ -29,19 +29,11 @@
 
 ## Report Instructions
 
-Write the report in Markdown in this README.md file.
-
 Original template:
 https://bitbucket.org/phu-udayton/secad/src/main/project/README.md
 
 Markdown syntax:
 https://www.markdownguide.org/basic-syntax/
-
-Export the completed README.md to PDF for the final project submission.
-
-The first page must include the course number and name, instructor,
-each team member's name, student ID and email, project title,
-team repository URL, and video demo URL.
 
 Commits:
 https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/def89ae
@@ -121,9 +113,7 @@ The registration form collects a username, full name, email,
 password, and password confirmation. The processor validates
 the submitted values and uses a prepared INSERT statement.
 
-Registration uses MD5 to remain compatible with the current
-lecture login implementation. Passwords are not stored as
-plaintext. MD5 will need replacement for production use.
+Registration uses PHP's password_hash() with bcrypt to hash passwords before storing them. Login verifies passwords using password_verify(). The registration and login flow was tested successfully with a new account on the Ubuntu VM.
 
 A session token is checked before processing registration.
 Database errors are handled without exposing internal details.
