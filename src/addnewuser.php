@@ -51,8 +51,8 @@ if (!preg_match('/^[A-Za-z0-9_.@-]{6,50}$/D', $username)) {
     showmessage('The username format is invalid.');
 }
 
-if (strlen($password) < 8 || strlen($password) > 100) {
-    showmessage('Use a password between 8 and 100 bytes.');
+if (strlen($password) < 8 || strlen($password) > 72) {
+    showmessage('Use a password between 8 and 72 bytes.');
 }
 
 if ($password !== $repassword) {
@@ -68,6 +68,7 @@ if (strlen($email) > 255
     showmessage('Enter a valid email address.');
 }
 
+$password_hash = password_hash($password, PASSWORD_BCRYPT);
 require_once __DIR__ . '/db.php';
 
 try {
@@ -75,13 +76,13 @@ try {
 
     $sql = 'INSERT INTO users '
          . '(username, password, display_name, email) '
-         . 'VALUES (?, MD5(?), ?, ?)';
+         . 'VALUES (?, ?, ?, ?)';
 
     $stmt = $mysqli->prepare($sql);
     $stmt->bind_param(
         'ssss',
         $username,
-        $password,
+        $password_hash,
         $display_name,
         $email
     );
