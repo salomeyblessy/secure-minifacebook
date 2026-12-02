@@ -4,7 +4,7 @@
 
 **Instructor:** Dr. Phu Phung
 
-**Project title:** To be decided by the team
+**Project title:** SECURE MINIFACEBOOK WEB APPLICATION BY TEAM6
 
 **Team repository:** https://bitbucket.org/secad-f26-team6/secad-teamproject/
 
@@ -44,20 +44,21 @@ https://bitbucket.org/secad-f26-team6/secad-teamproject/commits/502b5e3
 
 # 1. Introduction
 
-_Describe the project design, development, and achievements.
-Push all project code to the private repository and include its link here._
+This project presents a secure miniFacebook web application developed by Team 6 for CPS 475/575. The application allows users to register, log in, change their passwords, create and manage their own posts, and comment on posts. A superuser can view registered users.
+
+The application uses PHP and MySQL. Its security features include password hashing, prepared statements, input validation, output encoding, session authentication, role-based access control, and CSRF protection.
+
+The project source code is available in the team repository linked below.
 
 **Repository:** https://bitbucket.org/secad-f26-team6/secad-teamproject/
 
 # 2. Design
 
-_Describe the following parts of the project:_
+The application uses PHP for server-side processing and MySQL for data storage. The web interface provides forms and pages for registration, login, password changes, posts, comments, and superuser functions.
 
-- Database design.
-- User interface, including the web interface and CSS.
-- Application functionality, including how regular users and superusers
-  have different roles and permissions.
+The database has three main tables: users, posts, and comments. Each post belongs to a user, and each comment belongs to a user and a post. Foreign keys maintain these relationships.
 
+Regular users can manage their own posts and comment on posts. A superuser account is created directly in the database and can access the registered-user list. Server-side checks restrict access based on the user's role and post ownership.
 
 ## Sprint 1 Plan
 
@@ -187,24 +188,23 @@ Commit: [e6ad9ac](https://bitbucket.org/secad-f26-team6/secad-teamproject/commit
 
 # 3. Implementation & Security Analysis
 
-_Explain the implementation and answer the following questions:_
+The application applies defense in depth through validation and security checks at multiple layers.
 
-- How did you apply secure programming principles?
-- How did you apply defense-in-depth and defense-in-breadth?
-- What database security principles did you use?
-- How is the code robust and defensive?
-- How does the application defend against XSS, SQL injection, CSRF,
-  and session hijacking?
-- How are the roles of superusers and regular users separated?
-
-_You may reuse relevant work and the report from Lab 6._
+- Passwords: Registration and password changes use bcrypt hashing. Login verifies passwords with PHP's password_verify().
+- SQL injection: Prepared statements are used to pass user input to database queries.
+- Input and output: The application validates submitted values and encodes displayed content to reduce cross-site scripting risks.
+- CSRF: Forms use session-based tokens that the server checks before processing protected requests.
+- Access control: Server-side checks restrict the superuser page and ensure users can edit or delete only their own posts.
+- Sessions: Login regenerates the session ID, and protected pages check the session and user agent. Secure, HttpOnly, and SameSite cookie settings provide additional protection.
+- Database security: Application database credentials are kept in a separate configuration file, and the application connects using a dedicated database account.
 
 # 4. Demo (Screenshots)
 
-_Add screenshots with short descriptions demonstrating these scenarios:_
-
 - A new user can register an account and log in.
+![Successful login](screenshots/login.png)
+
 - A superuser can log in and view the list of regular users.
+
 - A regular logged-in user can delete their own posts but cannot
   delete another user's posts.
 - A CSRF attack attempting to delete a post is detected and prevented.
