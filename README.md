@@ -210,6 +210,44 @@ The application applies defense in depth through validation and security checks 
 - A CSRF attack attempting to delete a post is detected and prevented.
 - A regular logged-in user cannot access the superuser link.
 
+
+<!-- ASRITHA_SCREENSHOTS -->
+### Posts, Ownership, and CSRF Testing — Asritha Sai Namineni
+
+The following screenshots document tests performed on the Team 6 miniFacebook application.
+
+**Post creation:** Logged-in user successfully creates a new post.
+
+![Post creation](screenshots/asritha_post_created.png)
+
+**Post editing:** The author successfully edits their own post.
+
+![Post editing](screenshots/asritha_post_edited.png)
+
+**Comments:** A logged-in user successfully adds a comment.
+
+![Comments](screenshots/asritha_comment_added.png)
+
+**Ownership controls:** The second user can manage their own post, while another user's post has no Edit/Delete link.
+
+![Ownership controls](screenshots/asritha_ownership_controls.png)
+
+**Unauthorized deletion:** An attempt to delete another user's post returned HTTP 404.
+
+![Unauthorized delete](screenshots/asritha_ownership_delete_404.png)
+
+**Unauthorized editing:** An attempt to edit another user's post returned HTTP 404.
+
+![Unauthorized edit](screenshots/asritha_ownership_edit_404.png)
+
+**CSRF protection:** A request with an invalid security token returned HTTP 403 Forbidden.
+
+![CSRF rejection](screenshots/asritha_csrf_invalid_token_403.png)
+
+**Database verification:** MySQL confirmed that the protected post remained unchanged after rejected requests.
+
+![Database verification](screenshots/asritha_database_post_unchanged.png)
+
 # Appendix
 
 _Include database.sql and the complete source code of all PHP files
